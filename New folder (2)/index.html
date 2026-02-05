@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+    background:linear-gradient(135deg,#ff8fb1,#ff4d8d);
+}
+
+/* center container */
+.center{
+    position:relative;
+    z-index:10;
+}
+
+/* buttons */
+.buttonRow{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff1f6d;
+    color:white;
+}
+
+.no{
+    background:#444;
+    color:white;
+}
+
+/* hearts */
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* polaroids */
+.polaroid{
+    position:absolute;
+    width:140px;
+    background:white;
+    padding:8px 8px 22px 8px;
+    border-radius:6px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.polaroid img{
+    width:100%;
+    border-radius:4px;
+}
+
+.top-left{top:20px; left:20px; transform:rotate(-6deg);}
+.top-right{top:20px; right:20px; transform:rotate(6deg);}
+.bottom-center{
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+<h1 id="title">Will you be my Valentine? ❤️</h1>
+
+<div class="buttonRow">
+<button class="yes" id="yesBtn">Yes 💖</button>
+<button class="no" id="noBtn">No 😢</button>
+</div>
+</div>
+
+<script>
+let yesBtn=document.getElementById("yesBtn");
+let noBtn=document.getElementById("noBtn");
+let size=1;
+
+/* move button */
+function escape(btn){
+    btn.style.position="fixed";
+    btn.style.left=Math.random()*(window.innerWidth-120)+"px";
+    btn.style.top=Math.random()*(window.innerHeight-60)+"px";
+}
+
+/* PAGE 1 */
+noBtn.addEventListener("mouseover",()=>{
+    escape(noBtn);
+    size+=0.15;
+    yesBtn.style.transform=`scale(${size})`;
+});
+
+/* PAGE 2 */
+yesBtn.onclick=()=>{
+document.body.innerHTML=`
+<div class="center">
+<h1>Are you sure, Kriti? 😌</h1>
+<p>This is an important decision...</p>
+
+<div class="buttonRow">
+<button class="yes" id="sureYes">Yes, I'm sure 💖</button>
+<button class="no" id="waitBtn">Wait 😄</button>
+</div>
+</div>
+`;
+
+let sureYes=document.getElementById("sureYes");
+let waitBtn=document.getElementById("waitBtn");
+let grow=1;
+
+waitBtn.addEventListener("mouseover",()=>{
+    escape(waitBtn);
+    grow+=0.15;
+    sureYes.style.transform=`scale(${grow})`;
+});
+
+sureYes.onclick=finalPage;
+};
+
+/* PAGE 3 */
+function finalPage(){
+document.body.innerHTML=`
+
+<div class="center">
+<h1>HEHEHE good decision Kriti 🌻😊💗</h1>
+<p style="font-size:1.5em;">Best Valentine ever ❤️</p>
+
+<button class="yes" onclick="showVideo()">
+Do you wanna see something? 🎥
+</button>
+</div>
+
+<div class="polaroid top-left">
+<img src="photo1.jpeg">
+</div>
+
+<div class="polaroid top-right">
+<img src="photo2.jpeg">
+</div>
+
+<div class="polaroid bottom-center">
+<img src="photo3.jpeg">
+</div>
+`;
+
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},300);
+}
+
+/* PAGE 4 */
+function showVideo(){
+document.body.innerHTML=`
+<h1>Our story ❤️</h1>
+
+<video controls autoplay
+style="width:80%;max-width:700px;border-radius:15px;">
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<p style="margin-top:15px;">Happy Valentine's Day 🌻</p>
+`;
+}
+</script>
+
+</body>
+</html>
